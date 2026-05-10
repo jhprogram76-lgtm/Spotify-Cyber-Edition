@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - Cyber Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --sp-black: #000000;
+            --sp-grey: #121212;
+            --sp-light-grey: #282828;
+            --sp-green: #1DB954;
+            --sp-text-muted: #b3b3b3;
+        }
+
+        body {
+            background-color: var(--sp-black);
+            color: white;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .main-container { display: flex; flex: 1; overflow: hidden; }
+
+        .sidebar {
+            width: 240px;
+            background-color: var(--sp-black);
+            padding: 20px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .nav-item {
+            color: var(--sp-text-muted);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center; gap: 15px; padding: 5px 10px; transition: 0.3s;
+        }
+
+        .nav-item:hover { color: white; cursor: pointer; }
+
+        .content {
+            flex: 1;
+            background: linear-gradient(to bottom, #1e1e1e, var(--sp-grey));
+            overflow-y: auto;
+            padding: 20px 30px;
+            position: relative;
+        }
+
+        .grid-playlists {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #181818;
+            padding: 15px;
+            border-radius: 8px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover { background-color: var(--sp-light-grey); }
+        .card img { width: 100%; border-radius: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+
+        /* Consola de Hacking */
+        #terminal {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 60%;
+            background-color: rgba(0, 0, 0, 0.95);
+            border: 1px solid var(--sp-green);
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--sp-green);
+            z-index: 100;
+            overflow-y: auto;
+            box-shadow: 0 0 30px rgba(29, 185, 84, 0.3);
+        }
+
+        .player {
+            height: 90px;
+            background-color: #181818;
+            border-top: 1px solid #282828;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .play-main { font-size: 35px; color: white; cursor: pointer; transition: 0.2s; }
+        .play-main:hover { transform: scale(1.1); color: var(--sp-green); }
+
+        .progress-bar { width: 100%; height: 4px; background-color: #4f4f4f; border-radius: 2px; }
+        .progress { width: 0%; height: 100%; background-color: var(--sp-green); transition: width 0.1s; }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="nav-item"><i class="fas fa-home"></i> Inicio</div>
+            <div class="nav-item"><i class="fas fa-search"></i> Buscar</div>
+        </div>
+
+        <div class="content">
+            <h1>Bienvenido, Auditor</h1>
+            
+            <div class="grid-playlists">
+                <div class="card" onclick="startHack()">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=200">
+                    <h3>Network Scanner</h3>
+                    <p>Python script activo.</p>
+                </div>
+            </div>
+
+            <div id="terminal">
+                <div id="terminal-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="player">
+        <div style="width: 30%"><b>Script:</b> port_scanner.py</div>
+        <div style="width: 40%; text-align: center;">
+            <i class="fas fa-play-circle play-main" onclick="startHack()"></i>
+            <div class="progress-bar"><div class="progress" id="pbar"></div></div>
+        </div>
+        <div style="width: 30%; text-align: right;"><i class="fas fa-shield-alt"></i> Seguridad Activa</div>
+    </div>
+
+    <script>
+        function startHack() {
+            const terminal = document.getElementById('terminal');
+            const content = document.getElementById('terminal-content');
+            const pbar = document.getElementById('pbar');
+            
+            terminal.style.display = 'block';
+            content.innerHTML = "";
+            let i = 0;
+            const lines = [
+                "> Iniciando entorno de auditoría...",
+                "> Conectando con el servidor remoto...",
+                "> Ejecutando Port_Scanner.py en 192.168.1.1",
+                "> [!] Puerto 80 detectado: ABIERTO",
+                "> [!] Puerto 443 detectado: ABIERTO",
+                "> Escaneando vulnerabilidades...",
+                "> Analizando paquetes TCP/IP...",
+                "> Auditoría completada con éxito.",
+                "> Cerrando conexión segura..."
+            ];
+
+            let lineIndex = 0;
+            const interval = setInterval(() => {
+                if (lineIndex < lines.length) {
+                    content.innerHTML += lines[lineIndex] + "<br>";
+                    lineIndex++;
+                    pbar.style.width = (lineIndex * 11) + "%";
+                } else {
+                    clearInterval(interval);
+                    setTimeout(() => { terminal.style.display = 'none'; pbar.style.width = "0%"; }, 2000);
+                }
+            }, 600);
+        }
+    </script>
+</body>
+</html>
+
